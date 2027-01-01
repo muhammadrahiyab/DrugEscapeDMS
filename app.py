@@ -29,7 +29,7 @@ st.markdown("""
         display: none !important;
     }
     .block-container {
-        padding-top: 1.4rem !important;
+        padding-top: 3.1rem !important;
         padding-left: 2.2rem !important;
         padding-right: 2.2rem !important;
         max-width: 100% !important;
@@ -108,6 +108,16 @@ def load_benchmark_data():
     return df
 bundle = load_model_bundle()
 bench_df = load_benchmark_data()
+st.markdown("""
+<div class="hero-banner">
+  <div class="hero-title">🧬 DrugEscapeDMS: Virtual Drug Resistance Deep Mutational Scanning</div>
+  <p class="hero-subtitle">
+    Physics-informed, evolutionary, and adaptive machine-learning platform for decoding complete <i>L × 19</i> single-amino-acid
+    drug-escape landscapes, 3D structural resistance hotspots, and multi-inhibitor vulnerability profiles.
+  </p>
+</div>
+""", unsafe_allow_html=True)
+
 tab_home, tab1, tab2, tab3, tab4, tab5 = st.tabs([
     '🏠 Home',
     '🧬 1. Cancer Biomarker & Variant Explainer',

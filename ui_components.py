@@ -37,43 +37,40 @@ def render_interactive_3d_viewer(pdb_text: str, highlight_residues: list, ligand
     res_js = json.dumps(hot_res)
     pdb_js = json.dumps(pdb_text)
     safe_name = target_name.replace(' ', '_')
-    cdn_3dmol = 'https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.0.1/3Dmol-min.js'
 
-    html = f"""<!DOCTYPE html>
+    template = """<!DOCTYPE html>
 <html>
 <head>
 <meta charset="utf-8">
-<script src="{{cdn_3dmol}}"></script>
+<script src="https://jsdelivr.net"></script>
 <style>
-  * {{ box-sizing: border-box; }}
-  body {{ margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #ffffff; }}
-  .toolbar {{
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #ffffff; }
+  .toolbar {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 6px; padding: 7px 10px; background: #f8fafc;
     border: 1px solid #cbd5e1; border-bottom: none; border-radius: 10px 10px 0 0;
-  }}
-  .btn-row {{ display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }}
-  .tbtn {{
+  }
+  .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .tbtn {
     display: inline-flex; align-items: center; justify-content: center;
-    width: auto !important; height: 28px; padding: 0 10px;
-    background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a;
+    height: 28px; padding: 0 10px; background: #ffffff;
+    border: 1px solid #cbd5e1; color: #0f172a;
     border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer;
-  }}
-  .tbtn:hover {{ background: #e2e8f0; }}
-  .tbtn-exp {{
-    background: #0f766e; border: 1px solid #0f766e; color: #ffffff;
-  }}
-  .tbtn-exp:hover {{ background: #115e59; }}
-  #container_{{viewer_key}} {{
+  }
+  .tbtn:hover { background: #e2e8f0; }
+  .tbtn-exp { background: #0f766e; border: 1px solid #0f766e; color: #ffffff; }
+  .tbtn-exp:hover { background: #115e59; }
+  #container___VKEY__ {
     width: 100%; height: 425px; position: relative;
     border: 1px solid #cbd5e1; overflow: hidden; background: #ffffff;
-  }}
-  .legend-bar {{
+  }
+  .legend-bar {
     display: flex; flex-wrap: wrap; gap: 14px; font-size: 11px; color: #334155;
     padding: 6px 10px; background: #f8fafc;
     border: 1px solid #cbd5e1; border-top: none; border-radius: 0 0 10px 10px;
-  }}
-  .dot {{ display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }}
+  }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
 </style>
 </head>
 <body>
@@ -89,149 +86,147 @@ def render_interactive_3d_viewer(pdb_text: str, highlight_residues: list, ligand
       <button class="tbtn tbtn-exp" onclick="exportExactPose900DPI()">Download Exact View (900 DPI PNG)</button>
     </div>
   </div>
-  <div id="container_{viewer_key}"></div>
+  <div id="container___VKEY__"></div>
   <div class="legend-bar">
     <span><span class="dot" style="background:#94a3b8;"></span>Protein (Left-Drag: Rotate | Scroll: Zoom | Right-Drag: Pan)</span>
-    <span><span class="dot" style="background:#16a34a;"></span>Drug ({{ligand_resname}})</span>
+    <span><span class="dot" style="background:#16a34a;"></span>Drug (__LIG__)</span>
     <span><span class="dot" style="background:#e11d48;"></span>Top Escape Hotspots</span>
   </div>
 <script>
   let viewer = null, spinning = false, labelsOn = true;
-  let hotRes = {{res_js}};
-  let pdbData = {{pdb_js}};
+  let hotRes = __RES_JS__;
+  let pdbData = __PDB_JS__;
 
-  function drawLabels() {{
+  function drawLabels() {
     viewer.removeAllLabels();
-    if (labelsOn) {{
-      for (let r of hotRes) {{
-        viewer.addResLabels({{resi: r, atom: "CA"}}, {{
+    if (labelsOn) {
+      for (let r of hotRes) {
+        viewer.addResLabels({resi: r, atom: "CA"}, {
           fontSize: 11, fontColor: "#0f172a",
           backgroundColor: "#ffe4e6", backgroundOpacity: 0.88,
           borderThickness: 1, borderColor: "#e11d48"
-        }});
-      }}
-    }}
-  }}
+        });
+      }
+    }
+  }
 
-  window.addEventListener("load", function() {{
-    let el = document.getElementById("container_{viewer_key}");
-    viewer = $3Dmol.createViewer(el, {{
+  window.addEventListener("load", function() {
+    let el = document.getElementById("container___VKEY__");
+    viewer = $3Dmol.createViewer(el, {
       backgroundColor: "white",
       antialias: true,
       preserveDrawingBuffer: true
-    }});
+    });
     viewer.addModel(pdbData, "pdb");
-    viewer.setStyle({{}}, {{cartoon: {{color: "#cbd5e1", opacity: 0.88}}}});
-    viewer.setStyle({{resn: "{ligand_resname}"}}, {{stick: {{colorscheme: "greenCarbon", radius: 0.26}}}});
-    if (hotRes.length > 0) {{
-      viewer.setStyle({{resi: hotRes}}, {{
-        stick: {{color: "#e11d48", radius: 0.22}},
-        cartoon: {{color: "#e11d48", opacity: 0.95}}
-      }});
-    }}
+    viewer.setStyle({}, {cartoon: {color: "#cbd5e1", opacity: 0.88}});
+    viewer.setStyle({resn: "__LIG__"}, {stick: {colorscheme: "greenCarbon", radius: 0.26}});
+    if (hotRes.length > 0) {
+      viewer.setStyle({resi: hotRes}, {
+        stick: {color: "#e11d48", radius: 0.22},
+        cartoon: {color: "#e11d48", opacity: 0.95}
+      });
+    }
     drawLabels();
-    viewer.zoomTo({{resn: "{ligand_resname}"}});
+    viewer.zoomTo({resn: "__LIG__"});
     viewer.zoom(0.88);
     viewer.render();
-  }});
+  });
 
-  function zoomIn() {{ if (viewer) {{ viewer.zoom(1.22); viewer.render(); }} }}
-  function zoomOut() {{ if (viewer) {{ viewer.zoom(0.82); viewer.render(); }} }}
-  function resetCam() {{
-    if (viewer) {{
-      viewer.zoomTo({{resn: "{ligand_resname}"}});
+  function zoomIn() { if (viewer) { viewer.zoom(1.22); viewer.render(); } }
+  function zoomOut() { if (viewer) { viewer.zoom(0.82); viewer.render(); } }
+  function resetCam() {
+    if (viewer) {
+      viewer.zoomTo({resn: "__LIG__"});
       viewer.zoom(0.88);
       viewer.render();
-    }}
-  }}
-  function toggleSpin() {{
+    }
+  }
+  function toggleSpin() {
     if (!viewer) return;
     spinning = !spinning;
     viewer.spin(spinning ? "y" : false);
     document.getElementById("spinBtn").innerText = spinning ? "Spin: On" : "Spin: Off";
-  }}
-  function toggleLbl() {{
+  }
+  function toggleLbl() {
     if (!viewer) return;
     labelsOn = !labelsOn;
     drawLabels();
     viewer.render();
     document.getElementById("lblBtn").innerText = labelsOn ? "Labels: On" : "Labels: Off";
-  }}
+  }
 
-  function crc32(buf) {{
-    let c = -1;
-    for (let i = 0; i < buf.length; i++) {{
-      c = (c >>> 8) ^ crcTable[(c ^ buf[i]) & 0xff];
-    }}
-    return (c ^ (-1)) >>> 0;
-  }}
   const crcTable = new Uint32Array(256);
-  for (let n = 0; n < 256; n++) {{
+  for (let n = 0; n < 256; n++) {
     let c = n;
     for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
     crcTable[n] = c >>> 0;
-  }}
-
-  function inject900DpiPhysChunk(pngBytes) {{
+  }
+  function crc32(buf) {
+    let c = -1;
+    for (let i = 0; i < buf.length; i++) c = (c >>> 8) ^ crcTable[(c ^ buf[i]) & 0xff];
+    return (c ^ (-1)) >>> 0;
+  }
+  function inject900DpiPhysChunk(pngBytes) {
     const ppm = 35433;
     const chunk = new Uint8Array(21);
     const dv = new DataView(chunk.buffer);
     dv.setUint32(0, 9);
-    chunk[4] = 112; chunk[5] = 72; chunk[6] = 89; chunk[7] = 115; // 'pHYs'
+    chunk[4] = 112; chunk[5] = 72; chunk[6] = 89; chunk[7] = 115;
     dv.setUint32(8, ppm);
     dv.setUint32(12, ppm);
-    chunk[16] = 1; // meters
-    const crc = crc32(chunk.subarray(4, 17));
-    dv.setUint32(17, crc);
-
+    chunk[16] = 1;
+    dv.setUint32(17, crc32(chunk.subarray(4, 17)));
     const out = new Uint8Array(pngBytes.length + chunk.length);
     out.set(pngBytes.subarray(0, 33), 0);
     out.set(chunk, 33);
     out.set(pngBytes.subarray(33), 33 + chunk.length);
     return out;
-  }}
+  }
 
-  function exportExactPose900DPI() {{
+  function exportExactPose900DPI() {
     if (!viewer) return;
     viewer.render();
-    let srcCanvas = document.querySelector("#container_{viewer_key} canvas");
+    let srcCanvas = document.querySelector("#container___VKEY__ canvas");
     if (!srcCanvas) return;
-
-    const targetW = 3600;
-    const targetH = 2700;
+    const targetW = 3600, targetH = 2700;
     let outCanvas = document.createElement("canvas");
     outCanvas.width = targetW;
     outCanvas.height = targetH;
     let ctx = outCanvas.getContext("2d");
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, targetW, targetH);
-
     let sc = Math.min(targetW / srcCanvas.width, targetH / srcCanvas.height);
-    let dw = srcCanvas.width * sc;
-    let dh = srcCanvas.height * sc;
+    let dw = srcCanvas.width * sc, dh = srcCanvas.height * sc;
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(srcCanvas, (targetW - dw) / 2, (targetH - dh) / 2, dw, dh);
-
     let dataUrl = outCanvas.toDataURL("image/png");
     let binStr = atob(dataUrl.split(",")[1]);
     let rawBytes = new Uint8Array(binStr.length);
     for (let i = 0; i < binStr.length; i++) rawBytes[i] = binStr.charCodeAt(i);
     let dpiBytes = inject900DpiPhysChunk(rawBytes);
-
-    let blob = new Blob([dpiBytes], {{type: "image/png"}});
+    let blob = new Blob([dpiBytes], {type: "image/png"});
     let url = URL.createObjectURL(blob);
     let a = document.createElement("a");
     a.href = url;
-    a.download = "{safe_name}_3D_CustomPose_900dpi.png";
+    a.download = "__SAFE___3D_CustomPose_900dpi.png";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }}
+  }
 </script>
 </body>
 </html>"""
+
+    html = (
+        template
+        .replace('__VKEY__', viewer_key)
+        .replace('__LIG__', str(ligand_resname))
+        .replace('__RES_JS__', res_js)
+        .replace('__PDB_JS__', pdb_js)
+        .replace('__SAFE__', safe_name)
+    )
     components.html(html, height=505)
 
 
