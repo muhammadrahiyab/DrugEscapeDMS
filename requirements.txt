@@ -8,5 +8,6 @@ lightgbm>=4.5.0
 biopython>=1.84
 freesasa>=2.2.1
 plotly>=5.22.0
+py3Dmol>=2.4.0
 joblib>=1.4.0
 requests>=2.31.0

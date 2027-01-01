@@ -1,6 +1,7 @@
 import os
 import json
 import joblib
+import py3Dmol
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -41,28 +42,18 @@ def load_benchmark_data():
     df['epistatic_uncertainty'] = np.round(np.std(stack, axis=0), 5)
     return df
 
-def render_3d_escape_viewer(pdb_text: str, highlight_residues: list, ligand_resname: str, div_id: str = 'viewer_3d'):
-    res_js = json.dumps([int(r) for r in highlight_residues[:12]])
-    pdb_escaped = json.dumps(pdb_text)
-    html = f"""
-    <div id="{div_id}" style="height: 440px; width: 100%; position: relative; border: 1px solid #d0d7de; border-radius: 8px;"></div>
-    <script src="https://3dmol.org"></script>
-    <script>
-      let viewer = $3Dmol.createViewer("{div_id}", {{backgroundColor: "white"}});
-      let pdbData = {pdb_escaped};
-      viewer.addModel(pdbData, "pdb");
-      viewer.setStyle({{}}, {{cartoon: {{color: "#cbd5e1", opacity: 0.85}}}});
-      viewer.setStyle({{resn: "{ligand_resname}"}}, {{stick: {{colorscheme: "greenCarbon", radius: 0.25}}}});
-      let hotRes = {res_js};
-      viewer.setStyle({{resi: hotRes}}, {{stick: {{color: "#e63946", radius: 0.2}}, cartoon: {{color: "#e63946"}}}});
-      for (let r of hotRes) {{
-          viewer.addResLabels({{resi: r, atom: "CA"}}, {{fontSize: 11, fontColor: "black", backgroundColor: "#ffe5ec", backgroundOpacity: 0.8}});
-      }}
-      viewer.zoomTo({{resn: "{ligand_resname}"}});
-      viewer.render();
-    </script>
-    """
-    components.html(html, height=455)
+def render_3d_escape_viewer(pdb_text: str, highlight_residues: list, ligand_resname: str):
+    hot_res = [int(r) for r in highlight_residues[:12]]
+    view = py3Dmol.view(width=520, height=440)
+    view.addModel(pdb_text, 'pdb')
+    view.setStyle({}, {'cartoon': {'color': '#cbd5e1', 'opacity': 0.85}})
+    view.setStyle({'resn': ligand_resname}, {'stick': {'colorscheme': 'greenCarbon', 'radius': 0.25}})
+    if hot_res:
+        view.setStyle({'resi': hot_res}, {'stick': {'color': '#e63946', 'radius': 0.22}, 'cartoon': {'color': '#e63946'}})
+        for r in hot_res:
+            view.addResLabels({'resi': r, 'atom': 'CA'}, {'fontSize': 11, 'fontColor': 'black', 'backgroundColor': '#ffe5ec', 'backgroundOpacity': 0.8})
+    view.zoomTo({'resn': ligand_resname})
+    components.html(view._make_html(), height=455)
 
 bundle = load_model_bundle()
 bench_df = load_benchmark_data()
@@ -132,7 +123,7 @@ with tab1:
         with open(os.path.join(ASSETS_DIR, f'{p_code}.pdb'), 'r') as f:
             pdb_str = f.read()
         top_hotspots = sub_df.head(25)['resnum'].drop_duplicates().tolist()
-        render_3d_escape_viewer(pdb_str, top_hotspots, l_code, div_id='viewer_tab1')
+        render_3d_escape_viewer(pdb_str, top_hotspots, l_code)
 
     st.subheader('Top Ranked Predicted Clinical Escape Mutations')
     display_cols = [
@@ -203,13 +194,16 @@ with tab2:
         live_pdb = st.session_state['live_pdb']
         live_lig = st.session_state['live_lig']
         live_name = st.session_state['live_name']
+
         top1_c = max(1, int(np.ceil(len(live_df) * 0.01)))
         cust_vuln = round(float(live_df.head(top1_c)['escape_probability'].mean() * 100), 1)
         high_alert_cnt = int((live_df['predicted_regime'] == 'High-Alert Clinical Escape').sum())
+
         m1, m2, m3 = st.columns(3)
         m1.metric('Variants Simulated', f"{len(live_df):,}")
         m2.metric('Drug Escape Vulnerability Index', f"{cust_vuln} / 100")
         m3.metric('High-Alert Escape Variants', f"{high_alert_cnt}")
+        
         lc1, lc2 = st.columns([1.35, 1.0])
         with lc1:
             st.subheader(f'Custom L x 19 Escape Heatmap ({live_name})')
@@ -225,7 +219,8 @@ with tab2:
         with lc2:
             st.subheader('3D Structural Escape Hotspots')
             live_hotspots = live_df.head(25)['resnum'].drop_duplicates().tolist()
-            render_3d_escape_viewer(live_pdb, live_hotspots, live_lig, div_id='viewer_tab2')
+            render_3d_escape_viewer(live_pdb, live_hotspots, live_lig)
+        
         rc1, rc2 = st.columns([1.4, 1.0])
         with rc1:
             st.subheader('Per-Residue Mean Escape Vulnerability Profile')
@@ -252,6 +247,7 @@ with tab2:
             )
             fig_pie.update_layout(height=320, margin=dict(l=10, r=10, t=10, b=10))
             st.plotly_chart(fig_pie, use_container_width=True)
+            
         st.subheader('Top Ranked Custom Escape Mutations')
         st.dataframe(
             live_df[['mutation', 'escape_probability', 'epistatic_uncertainty', 'min_dist_to_ligand',
