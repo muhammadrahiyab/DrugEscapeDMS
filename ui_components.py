@@ -42,7 +42,7 @@ def render_interactive_3d_viewer(pdb_text: str, highlight_residues: list, ligand
 <html>
 <head>
 <meta charset="utf-8">
-<script src="https://jsdelivr.net"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.0.1/3Dmol-min.js"></script>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #ffffff; }
