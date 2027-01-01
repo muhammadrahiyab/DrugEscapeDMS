@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 import plotly.express as px
+import streamlit.components.v1 as components
 
 from inference_engine import fetch_pdb_from_rcsb, inspect_pdb_chains_and_ligands, run_live_dms_prediction
 from adaptive_updater import quality_gate_filter, incremental_adaptive_update
@@ -32,34 +33,132 @@ st.markdown("""
         display: none !important;
     }
     .block-container {
-        padding-top: 3.0rem !important;
-        padding-left: 2.4rem !important;
-        padding-right: 2.4rem !important;
+        padding-top: 2.2rem !important;
+        padding-left: 2.8rem !important;
+        padding-right: 2.8rem !important;
         max-width: 100% !important;
     }
-    .hero-banner {
-        background: linear-gradient(120deg, #f8fafc 0%, #eff6ff 55%, #ecfdf5 100%);
-        border: 1px solid #cbd5e1;
-        border-top: 4px solid #0f766e;
-        padding: 1.55rem 2.0rem;
-        border-radius: 12px;
-        color: #0f172a;
-        margin-bottom: 1.2rem;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    .top-brand-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 0.75rem;
+        margin-bottom: 0.4rem;
+        border-bottom: 1px solid #e2e8f0;
     }
-    .hero-title {
-        font-size: 1.82rem;
+    .top-brand-title {
+        font-size: 1.25rem;
         font-weight: 800;
-        letter-spacing: -0.02em;
-        margin: 0 0 0.35rem 0;
         color: #0f172a;
+        letter-spacing: -0.02em;
     }
-    .hero-subtitle {
-        font-size: 0.98rem;
+    .top-brand-meta {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #64748b;
+    }
+    .editorial-kicker {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #0f766e;
+        margin-bottom: 0.5rem;
+    }
+    .editorial-h1 {
+        font-size: 2.35rem;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+        margin: 0 0 0.85rem 0;
+    }
+    .editorial-lead {
+        font-size: 1.03rem;
+        color: #334155;
+        line-height: 1.65;
+        margin: 0 0 1.1rem 0;
+    }
+    .editorial-meta-line {
+        font-size: 0.84rem;
+        color: #64748b;
+        padding-top: 0.8rem;
+        border-top: 1px solid #e2e8f0;
+    }
+    .editorial-sec-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #64748b;
+        margin: 1.8rem 0 0.9rem 0;
+        padding-bottom: 0.45rem;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .mod-item {
+        padding: 0.25rem 0.6rem 0.25rem 0;
+    }
+    .mod-num {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #0f766e;
+        letter-spacing: 0.06em;
+        margin-bottom: 0.25rem;
+    }
+    .mod-title {
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 0 0 0.4rem 0;
+    }
+    .mod-desc {
+        font-size: 0.92rem;
         color: #475569;
+        line-height: 1.6;
         margin: 0;
-        line-height: 1.55;
-        max-width: 1050px;
+    }
+    .stat-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-top: 1px solid #e2e8f0;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 1.25rem 0;
+        margin: 0.6rem 0 1.4rem 0;
+    }
+    .stat-cell {
+        padding: 0 1.2rem;
+        border-right: 1px solid #e2e8f0;
+    }
+    .stat-cell:first-child { padding-left: 0; }
+    .stat-cell:last-child { border-right: none; }
+    .stat-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #64748b;
+        margin-bottom: 0.3rem;
+    }
+    .stat-val {
+        font-size: 1.85rem;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+    }
+    .stat-note {
+        font-size: 0.82rem;
+        color: #0f766e;
+        font-weight: 500;
+        margin-top: 0.3rem;
+    }
+    .principle-block {
+        border-left: 3px solid #0f766e;
+        padding: 0.35rem 0 0.35rem 1.1rem;
+        margin-top: 0.6rem;
+        color: #334155;
+        font-size: 0.94rem;
+        line-height: 1.65;
     }
     .section-card {
         background: #f8fafc;
@@ -72,61 +171,11 @@ st.markdown("""
         font-size: 0.94rem;
         line-height: 1.5;
     }
-    .module-card {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-top: 3px solid #1e3a8a;
-        border-radius: 10px;
-        padding: 1.15rem 1.25rem;
-        height: 100%;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-    .module-card h4 {
-        margin: 0 0 0.45rem 0;
-        font-size: 1.02rem;
-        font-weight: 700;
-        color: #0f172a;
-    }
-    .module-card p {
-        margin: 0;
-        font-size: 0.90rem;
-        color: #475569;
-        line-height: 1.5;
-    }
-    .kpi-card {
-        background: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-top: 3px solid #0f766e;
-        border-radius: 10px;
-        padding: 1.05rem 1.2rem;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
-    .kpi-label {
-        font-size: 0.78rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        color: #64748b;
-        margin-bottom: 0.35rem;
-    }
-    .kpi-value {
-        font-size: 1.75rem;
-        font-weight: 800;
-        color: #0f172a;
-        line-height: 1.15;
-    }
-    .kpi-sub {
-        font-size: 0.82rem;
-        color: #0f766e;
-        font-weight: 600;
-        margin-top: 0.3rem;
-    }
     div[data-testid="stMetric"] {
         background-color: #ffffff;
         border: 1px solid #e2e8f0;
         padding: 0.85rem 1.0rem;
         border-radius: 10px;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
     button[data-baseweb="tab"] {
         font-weight: 600 !important;
@@ -169,12 +218,9 @@ bundle = load_model_bundle()
 bench_df = load_benchmark_data()
 
 st.markdown("""
-<div class="hero-banner">
-  <div class="hero-title">🧬 DrugEscapeDMS: Virtual Drug Resistance Deep Mutational Scanning</div>
-  <p class="hero-subtitle">
-    Physics-informed, evolutionary, and adaptive machine-learning platform for decoding complete <i>L &times; 19</i> single-amino-acid
-    drug-escape landscapes, 3D structural resistance hotspots, and multi-inhibitor vulnerability profiles.
-  </p>
+<div class="top-brand-bar">
+  <div class="top-brand-title">🧬 DrugEscapeDMS</div>
+  <div class="top-brand-meta">Virtual Drug Resistance Deep Mutational Scanning &middot; v2.3.0</div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -188,73 +234,200 @@ tab_home, tab1, tab2, tab3, tab4, tab5 = st.tabs([
 ])
 
 with tab_home:
-    st.markdown('#### Core Analytical Modules')
-    hc1, hc2, hc3 = st.columns(3)
-    with hc1:
+    hero_left, hero_right = st.columns([1.25, 1.0], gap="large")
+
+    with hero_left:
         st.markdown("""
-        <div class="module-card">
-          <h4>Variant Explorer</h4>
-          <p>Explore validated oncology kinase-inhibitor landscapes with biochemically grouped heatmaps, interactive 3D pose capture (900 DPI PNG), and single-variant mechanistic diagnostics.</p>
-        </div>
-        """, unsafe_allow_html=True)
-    with hc2:
-        st.markdown("""
-        <div class="module-card">
-          <h4>Custom Simulator</h4>
-          <p>Fetch any RCSB PDB co-crystal structure or upload a custom docked .pdb complex to compute full <i>L &times; 19</i> virtual deep mutational scanning landscapes in seconds.</p>
-        </div>
-        """, unsafe_allow_html=True)
-    with hc3:
-        st.markdown("""
-        <div class="module-card">
-          <h4>Adaptive Learning &amp; Comparison</h4>
-          <p>Calibrate the ensemble using quality-gated experimental resistance datasets and benchmark escape vulnerability across multiple clinical inhibitors side-by-side.</p>
+        <div style="padding-top: 0.6rem;">
+          <div class="editorial-kicker">Computational Oncology &amp; Structural Bioinformatics</div>
+          <h1 class="editorial-h1">DrugEscapeDMS:<br>Virtual Drug Resistance Deep Mutational Scanning</h1>
+          <p class="editorial-lead">
+            A physics-informed, evolutionary, and adaptive machine-learning platform for decoding complete
+            <i>L &times; 19</i> single-amino-acid drug-escape landscapes, 3D structural resistance hotspots,
+            and multi-inhibitor vulnerability profiles across targeted cancer therapies.
+          </p>
+          <div class="editorial-meta-line">
+            Dual-Constraint Biophysical Modeling &nbsp;&middot;&nbsp; Gaussian Elastic Network Allostery &nbsp;&middot;&nbsp;
+            ESM-2 Evolutionary Viability &nbsp;&middot;&nbsp; 900 DPI Publication Exports
+          </div>
         </div>
         """, unsafe_allow_html=True)
 
-    st.markdown('<br>', unsafe_allow_html=True)
-    st.markdown('#### Platform Summary & Validated Benchmark Performance')
+    with hero_right:
+        mol_anim_html = """<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; padding: 0; background: #ffffff; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .viz-wrap { position: relative; width: 100%; height: 295px; border-radius: 12px; background: radial-gradient(circle at 50% 50%, #f8fafc 0%, #ffffff 78%); border: 1px solid #f1f5f9; }
+  canvas { display: block; width: 100%; height: 265px; }
+  .viz-cap { display: flex; justify-content: center; gap: 16px; font-size: 11px; color: #64748b; padding: 4px 0 0 0; font-weight: 500; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div class="viz-wrap">
+  <canvas id="molCanvas"></canvas>
+  <div class="viz-cap">
+    <span><span class="dot" style="background:#334155;"></span>Binding-Pocket residues</span>
+    <span><span class="dot" style="background:#0d9488;"></span>Inhibitor Core</span>
+    <span><span class="dot" style="background:#e11d48;"></span>Viable Escape Hotspots</span>
+  </div>
+</div>
+<script>
+const canvas = document.getElementById('molCanvas');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  W = canvas.clientWidth; H = canvas.clientHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+resize();
+window.addEventListener('resize', resize);
+const nodes = [];
+const N_SHELL = 26;
+for (let i = 0; i < N_SHELL; i++) {
+  const phi = Math.acos(1 - 2 * (i + 0.5) / N_SHELL);
+  const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+  const r = 82 + (i % 3) * 8;
+  const isHot = (i === 3 || i === 9 || i === 14 || i === 20);
+  nodes.push({
+    x: r * Math.sin(phi) * Math.cos(theta),
+    y: r * Math.sin(phi) * Math.sin(theta),
+    z: r * Math.cos(phi),
+    type: isHot ? 'escape' : 'protein',
+    rad: isHot ? 6.0 : 3.6
+  });
+}
+const ligPts = [
+  {x: -18, y: -6, z: 4}, {x: -6, y: -16, z: -5}, {x: 12, y: -12, z: 3},
+  {x: 18, y: 6, z: -4}, {x: 5, y: 16, z: 5}, {x: -12, y: 12, z: -2}
+];
+for (let p of ligPts) nodes.push({x: p.x, y: p.y, z: p.z, type: 'drug', rad: 5.0});
+let angle = 0;
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  angle += 0.0045;
+  const cosA = Math.cos(angle), sinA = Math.sin(angle);
+  const cosB = Math.cos(0.32), sinB = Math.sin(0.32);
+  const proj = nodes.map((n, idx) => {
+    let x1 = n.x * cosA - n.z * sinA;
+    let z1 = n.x * sinA + n.z * cosA;
+    let y2 = n.y * cosB - z1 * sinB;
+    let z2 = n.y * sinB + z1 * cosB;
+    const fov = 340 / (340 + z2);
+    return { idx, type: n.type, rad: n.rad * fov, px: W / 2 + x1 * fov, py: H / 2 + y2 * fov, z: z2 };
+  });
+  for (let i = 0; i < N_SHELL; i++) {
+    for (let j = i + 1; j < N_SHELL; j++) {
+      const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y, dz = nodes[i].z - nodes[j].z;
+      const d = Math.sqrt(dx*dx + dy*dy + dz*dz);
+      if (d < 68) {
+        ctx.beginPath();
+        ctx.moveTo(proj[i].px, proj[i].py);
+        ctx.lineTo(proj[j].px, proj[j].py);
+        const isEscEdge = (proj[i].type === 'escape' || proj[j].type === 'escape');
+        ctx.strokeStyle = isEscEdge ? 'rgba(225, 29, 72, 0.22)' : 'rgba(148, 163, 184, 0.28)';
+        ctx.lineWidth = isEscEdge ? 1.2 : 0.85;
+        ctx.stroke();
+      }
+    }
+  }
+  for (let i = N_SHELL; i < proj.length; i++) {
+    const next = N_SHELL + ((i - N_SHELL + 1) % ligPts.length);
+    ctx.beginPath();
+    ctx.moveTo(proj[i].px, proj[i].py);
+    ctx.lineTo(proj[next].px, proj[next].py);
+    ctx.strokeStyle = 'rgba(13, 148, 136, 0.75)';
+    ctx.lineWidth = 2.0;
+    ctx.stroke();
+  }
+  const sorted = [...proj].sort((a, b) => b.z - a.z);
+  const pulse = 0.5 + 0.5 * Math.sin(angle * 8);
+  for (let p of sorted) {
+    if (p.type === 'escape') {
+      ctx.beginPath();
+      ctx.arc(p.px, p.py, p.rad + 5 + pulse * 4, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(225, 29, 72, ' + (0.14 + 0.12 * pulse) + ')';
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.arc(p.px, p.py, p.rad, 0, Math.PI * 2);
+    if (p.type === 'drug') ctx.fillStyle = '#0d9488';
+    else if (p.type === 'escape') ctx.fillStyle = '#e11d48';
+    else ctx.fillStyle = '#475569';
+    ctx.fill();
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>"""
+        components.html(mol_anim_html, height=305)
 
-    k1, k2, k3, k4 = st.columns(4)
-    with k1:
+    st.markdown('<div class="editorial-sec-title">Core Analytical Modules</div>', unsafe_allow_html=True)
+    m1, m2, m3 = st.columns(3, gap="large")
+    with m1:
         st.markdown("""
-        <div class="kpi-card">
-          <div class="kpi-label">Platform Release</div>
-          <div class="kpi-value">v2.3.0</div>
-          <div class="kpi-sub">Production Web Server</div>
+        <div class="mod-item">
+          <div class="mod-num">01 / Variant Explorer</div>
+          <h4 class="mod-title">Oncology Benchmark Landscapes</h4>
+          <p class="mod-desc">Inspect validated kinase–inhibitor systems with biochemically grouped mutational heatmaps, interactive 3D pocket snapshots (900 DPI), and single-variant biophysical diagnostics.</p>
         </div>
         """, unsafe_allow_html=True)
-    with k2:
+    with m2:
         st.markdown("""
-        <div class="kpi-card">
-          <div class="kpi-label">LOPO Cross-Validation AUC</div>
-          <div class="kpi-value">0.9375</div>
-          <div class="kpi-sub">+9.1% vs. 3D Proximity Baseline</div>
+        <div class="mod-item">
+          <div class="mod-num">02 / Custom Simulator</div>
+          <h4 class="mod-title">Live Target–Drug Virtual DMS</h4>
+          <p class="mod-desc">Retrieve PDB co-crystal structures or upload docked complex coordinates to compute custom L &times; 19 resistance landscapes and residue vulnerability profiles in seconds.</p>
         </div>
         """, unsafe_allow_html=True)
-    with k3:
+    with m3:
         st.markdown("""
-        <div class="kpi-card">
-          <div class="kpi-label">Top-1% Escape Enrichment</div>
-          <div class="kpi-value">31.83&times;</div>
-          <div class="kpi-sub">Over Random Screening</div>
-        </div>
-        """, unsafe_allow_html=True)
-    with k4:
-        st.markdown(f"""
-        <div class="kpi-card">
-          <div class="kpi-label">Benchmark Variants Evaluated</div>
-          <div class="kpi-value">{len(bench_df):,}</div>
-          <div class="kpi-sub">4 Validated Oncology Complexes</div>
+        <div class="mod-item">
+          <div class="mod-num">03 / Adaptive &amp; Comparative</div>
+          <h4 class="mod-title">Continual Calibration &amp; Realignment</h4>
+          <p class="mod-desc">Submit experimental variants through a 4-stage biophysical quality gate and regression-guard to calibrate prediction accuracy, and compare clinical inhibitor profiles side-by-side.</p>
         </div>
         """, unsafe_allow_html=True)
 
-    st.markdown('<br>', unsafe_allow_html=True)
+    st.markdown('<div class="editorial-sec-title">Platform Summary &amp; Validated Benchmark Performance</div>', unsafe_allow_html=True)
+    st.markdown(f"""
+    <div class="stat-strip">
+      <div class="stat-cell">
+        <div class="stat-label">Platform Release</div>
+        <div class="stat-val">v2.3.0</div>
+        <div class="stat-note">Open-Access Production Server</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">LOPO Cross-Validation AUC</div>
+        <div class="stat-val">0.9375</div>
+        <div class="stat-note">+9.1% vs. 3D Proximity Baseline</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Top-1% Escape Enrichment</div>
+        <div class="stat-val">31.83&times;</div>
+        <div class="stat-note">Over Random Screening</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-label">Benchmark Variants Evaluated</div>
+        <div class="stat-val">{len(bench_df):,}</div>
+        <div class="stat-note">4 Validated Oncology Complexes</div>
+      </div>
+    </div>
+    """, unsafe_allow_html=True)
+
     st.markdown("""
-    <div class="section-card">
-      <b>Dual-Constraint Scientific Principle:</b> True clinical drug resistance requires simultaneously disrupting small-molecule binding
-      (via direct steric occlusion, electrostatic shift, or Gaussian Elastic Network allosteric coupling) while preserving native protein
-      fold viability (FreeSASA burial and ESM-2 evolutionary constraints) and single-nucleotide genetic accessibility.
+    <div class="principle-block">
+      <b>Dual-Constraint Scientific Principle:</b> True clinical drug resistance requires simultaneously disrupting
+      small-molecule binding (via direct steric occlusion, electrostatic shift, or Gaussian Elastic Network allosteric
+      coupling) while preserving native protein fold viability (FreeSASA burial and ESM-2 evolutionary constraints)
+      and single-nucleotide genetic accessibility.
     </div>
     """, unsafe_allow_html=True)
 
