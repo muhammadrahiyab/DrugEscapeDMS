@@ -218,6 +218,51 @@ st.markdown("""
     button[data-baseweb="tab"][aria-selected="true"] p {
         color: #ffffff !important;
     }
+
+    div[data-testid="stTabs"] [role="tablist"] {
+        background-color: #0f172a !important;
+        padding: 8px 12px !important;
+        border-radius: 10px !important;
+        gap: 6px !important;
+        border-bottom: none !important;
+        margin-bottom: 1.1rem !important;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+    }
+    div[data-testid="stTabs"] [data-baseweb="tab-highlight"],
+    div[data-testid="stTabs"] [data-baseweb="tab-border"] {
+        display: none !important;
+        background-color: transparent !important;
+    }
+    div[data-testid="stTabs"] button[role="tab"] {
+        background-color: transparent !important;
+        color: #cbd5e1 !important;
+        border: none !important;
+        border-radius: 7px !important;
+        padding: 0.42rem 1.05rem !important;
+        font-weight: 600 !important;
+        font-size: 0.88rem !important;
+        transition: all 0.18s ease !important;
+    }
+    div[data-testid="stTabs"] button[role="tab"] p {
+        color: #cbd5e1 !important;
+        font-weight: 600 !important;
+    }
+    div[data-testid="stTabs"] button[role="tab"]:hover {
+        background-color: rgba(255, 255, 255, 0.10) !important;
+        color: #ffffff !important;
+    }
+    div[data-testid="stTabs"] button[role="tab"]:hover p {
+        color: #ffffff !important;
+    }
+    div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
+        background-color: #0f766e !important;
+        color: #ffffff !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+    }
+    div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] p {
+        color: #ffffff !important;
+        font-weight: 700 !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -256,7 +301,7 @@ bench_df = load_benchmark_data()
 
 st.markdown("""
 <div class="top-brand-bar">
-  <div class="top-brand-title">💊 DrugEscapeDMS</div>
+  <div class="top-brand-title"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><g transform="rotate(-45 12 12)"><rect x="3" y="7" width="18" height="10" rx="5" fill="#0f766e"/><path d="M12 7H16C18.7614 7 21 9.23858 21 12C21 14.7614 18.7614 17 16 17H12V7Z" fill="#e11d48"/><rect x="3" y="7" width="18" height="10" rx="5" stroke="#0f172a" stroke-width="1.4"/></g></svg><span>DrugEscapeDMS</span></div>
   <div class="top-brand-meta">Virtual Drug Resistance Deep Mutational Scanning &middot; v2.3.0</div>
 </div>
 """, unsafe_allow_html=True)
