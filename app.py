@@ -23,7 +23,7 @@ from ui_components import (
 
 st.set_page_config(
     page_title='DrugEscapeDMS | Virtual Drug Resistance Deep Mutational Scanning',
-    page_icon='🧬',
+    page_icon='💊',
     layout='wide',
     initial_sidebar_state='collapsed'
 )
@@ -185,6 +185,39 @@ st.markdown("""
 
     .editorial-sec-title { font-size: 1.08rem !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: -0.01em !important; color: #0f172a !important; margin: 1.9rem 0 0.95rem 0 !important; padding-bottom: 0.45rem !important; border-bottom: 1.5px solid #cbd5e1 !important; }
     .stat-label { font-size: 0.88rem !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; color: #0f172a !important; margin-bottom: 0.35rem !important; }
+
+    div[data-baseweb="tab-list"] {
+        gap: 8px !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        padding-bottom: 10px !important;
+        margin-bottom: 0.75rem !important;
+    }
+    div[data-baseweb="tab-highlight"], div[data-baseweb="tab-border"] {
+        display: none !important;
+    }
+    button[data-baseweb="tab"] {
+        background-color: #f8fafc !important;
+        color: #334155 !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 999px !important;
+        padding: 0.36rem 1.05rem !important;
+        font-weight: 600 !important;
+        font-size: 0.88rem !important;
+        transition: all 0.18s ease !important;
+    }
+    button[data-baseweb="tab"]:hover {
+        background-color: #f1f5f9 !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+    }
+    button[data-baseweb="tab"][aria-selected="true"] {
+        background-color: #0f172a !important;
+        color: #ffffff !important;
+        border-color: #0f172a !important;
+    }
+    button[data-baseweb="tab"][aria-selected="true"] p {
+        color: #ffffff !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -223,24 +256,22 @@ bench_df = load_benchmark_data()
 
 st.markdown("""
 <div class="top-brand-bar">
-  <div class="top-brand-title">🧬 DrugEscapeDMS</div>
+  <div class="top-brand-title">💊 DrugEscapeDMS</div>
   <div class="top-brand-meta">Virtual Drug Resistance Deep Mutational Scanning &middot; v2.3.0</div>
 </div>
 """, unsafe_allow_html=True)
 
 tab_home, tab1, tab2, tab3, tab4, tab5 = st.tabs([
     'Home',
-    '1. Variant Explorer',
-    '2. Custom Simulator',
-    '3. Adaptive Learning',
-    '4. Multi-Drug Comparison',
-    '5. Methodology'
+    'Variant Explorer',
+    'Custom Simulator',
+    'Adaptive Learning',
+    'Multi-Drug Comparison',
+    'Methodology'
 ])
 
 with tab_home:
     render_home_tab(bench_df)
-
-    
 
 with tab1:
     st.markdown('Variant Explorer: Explore gold-standard oncology kinase-inhibitor landscapes with full ESM-2 evolutionary log-likelihoods, biochemically grouped heatmaps, interactive 3D structure exports, and single-variant mechanistic diagnostics.', unsafe_allow_html=True)
