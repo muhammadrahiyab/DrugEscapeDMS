@@ -293,45 +293,41 @@ st.markdown("""
         font-weight: 700 !important;
     }
 
+    
     /* Solid Black Navigation Bar with Bold White Text */
-    div[data-testid="stRadio"] > div[role="radiogroup"] {
+    div[data-testid="stHorizontalBlock"]:has(button[kind="secondary"]),
+    div[data-testid="stHorizontalBlock"]:has(button[kind="primary"]) {
         background-color: #000000 !important;
-        padding: 10px 16px !important;
+        padding: 8px 12px !important;
         border-radius: 10px !important;
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 10px !important;
+        margin-bottom: 1.15rem !important;
         align-items: center !important;
-        margin-bottom: 1.2rem !important;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14) !important;
     }
-    div[data-testid="stRadio"] > div[role="radiogroup"] > label {
-        background-color: transparent !important;
-        padding: 7px 16px !important;
+    button[kind="secondary"], button[kind="primary"] {
+        width: 100% !important;
         border-radius: 7px !important;
-        margin: 0 !important;
-        cursor: pointer !important;
+        padding: 0.45rem 0.6rem !important;
+        transition: all 0.16s ease !important;
+    }
+    button[kind="secondary"] {
+        background-color: #000000 !important;
         border: 1px solid transparent !important;
-        transition: background-color 0.18s ease !important;
     }
-    div[data-testid="stRadio"] > div[role="radiogroup"] > label > div:first-child {
-        display: none !important;
+    button[kind="secondary"]:hover {
+        background-color: #1e293b !important;
+        border: 1px solid #334155 !important;
     }
-    div[data-testid="stRadio"] > div[role="radiogroup"] > label p,
-    div[data-testid="stRadio"] > div[role="radiogroup"] > label span,
-    div[data-testid="stRadio"] > div[role="radiogroup"] > label div {
+    button[kind="primary"] {
+        background-color: #0f766e !important;
+        border: 1px solid #14b8a6 !important;
+    }
+    button[kind="secondary"] p, button[kind="primary"] p,
+    button[kind="secondary"] span, button[kind="primary"] span {
         color: #ffffff !important;
         -webkit-text-fill-color: #ffffff !important;
         font-weight: 700 !important;
-        font-size: 0.96rem !important;
-        letter-spacing: 0.01em !important;
-    }
-    div[data-testid="stRadio"] > div[role="radiogroup"] > label:hover {
-        background-color: rgba(255, 255, 255, 0.16) !important;
-    }
-    div[data-testid="stRadio"] > div[role="radiogroup"] > label:has(input:checked) {
-        background-color: #0f766e !important;
-        border: 1px solid #14b8a6 !important;
+        font-size: 0.92rem !important;
+        white-space: nowrap !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -376,20 +372,26 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-nav_choice = st.radio(
-    'Navigation',
-    [
-        'Home',
-        'Variant Explorer',
-        'Custom Simulator',
-        'Adaptive Learning',
-        'Multi-Drug Comparison',
-        'Methodology'
-    ],
-    horizontal=True,
-    label_visibility='collapsed',
-    key='main_top_nav'
-)
+NAV_ITEMS = [
+    'Home',
+    'Variant Explorer',
+    'Custom Simulator',
+    'Adaptive Learning',
+    'Multi-Drug Comparison',
+    'Methodology'
+]
+if 'nav_choice' not in st.session_state:
+    st.session_state['nav_choice'] = 'Home'
+
+nav_cols = st.columns(len(NAV_ITEMS), gap='small')
+for _i, _label in enumerate(NAV_ITEMS):
+    with nav_cols[_i]:
+        _is_active = (st.session_state['nav_choice'] == _label)
+        if st.button(_label, key=f'nav_btn_{_i}', type='primary' if _is_active else 'secondary', use_container_width=True):
+            st.session_state['nav_choice'] = _label
+            st.rerun()
+
+nav_choice = st.session_state['nav_choice']
 
 if nav_choice == 'Home':
     render_home_tab(bench_df)
