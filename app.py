@@ -181,6 +181,9 @@ st.markdown("""
         font-weight: 600 !important;
         font-size: 0.93rem !important;
     }
+
+    .editorial-sec-title { font-size: 1.08rem !important; font-weight: 700 !important; text-transform: none !important; letter-spacing: -0.01em !important; color: #0f172a !important; margin: 1.9rem 0 0.95rem 0 !important; padding-bottom: 0.45rem !important; border-bottom: 1.5px solid #cbd5e1 !important; }
+    .stat-label { font-size: 0.88rem !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; color: #0f172a !important; margin-bottom: 0.35rem !important; }
 </style>
 """, unsafe_allow_html=True)
 
