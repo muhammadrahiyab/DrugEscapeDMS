@@ -292,6 +292,47 @@ st.markdown("""
         -webkit-text-fill-color: #ffffff !important;
         font-weight: 700 !important;
     }
+
+    /* Solid Black Navigation Bar with Bold White Text */
+    div[data-testid="stRadio"] > div[role="radiogroup"] {
+        background-color: #000000 !important;
+        padding: 10px 16px !important;
+        border-radius: 10px !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        align-items: center !important;
+        margin-bottom: 1.2rem !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14) !important;
+    }
+    div[data-testid="stRadio"] > div[role="radiogroup"] > label {
+        background-color: transparent !important;
+        padding: 7px 16px !important;
+        border-radius: 7px !important;
+        margin: 0 !important;
+        cursor: pointer !important;
+        border: 1px solid transparent !important;
+        transition: background-color 0.18s ease !important;
+    }
+    div[data-testid="stRadio"] > div[role="radiogroup"] > label > div:first-child {
+        display: none !important;
+    }
+    div[data-testid="stRadio"] > div[role="radiogroup"] > label p,
+    div[data-testid="stRadio"] > div[role="radiogroup"] > label span,
+    div[data-testid="stRadio"] > div[role="radiogroup"] > label div {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        font-weight: 700 !important;
+        font-size: 0.96rem !important;
+        letter-spacing: 0.01em !important;
+    }
+    div[data-testid="stRadio"] > div[role="radiogroup"] > label:hover {
+        background-color: rgba(255, 255, 255, 0.16) !important;
+    }
+    div[data-testid="stRadio"] > div[role="radiogroup"] > label:has(input:checked) {
+        background-color: #0f766e !important;
+        border: 1px solid #14b8a6 !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -335,19 +376,25 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-tab_home, tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    'Home',
-    'Variant Explorer',
-    'Custom Simulator',
-    'Adaptive Learning',
-    'Multi-Drug Comparison',
-    'Methodology'
-])
+nav_choice = st.radio(
+    'Navigation',
+    [
+        'Home',
+        'Variant Explorer',
+        'Custom Simulator',
+        'Adaptive Learning',
+        'Multi-Drug Comparison',
+        'Methodology'
+    ],
+    horizontal=True,
+    label_visibility='collapsed',
+    key='main_top_nav'
+)
 
-with tab_home:
+if nav_choice == 'Home':
     render_home_tab(bench_df)
 
-with tab1:
+elif nav_choice == 'Variant Explorer':
     st.markdown('Variant Explorer: Explore gold-standard oncology kinase-inhibitor landscapes with full ESM-2 evolutionary log-likelihoods, biochemically grouped heatmaps, interactive 3D structure exports, and single-variant mechanistic diagnostics.', unsafe_allow_html=True)
     col_sel1, col_sel2, col_sel3, col_sel4 = st.columns([1.8, 1.1, 1.0, 1.0])
     with col_sel1:
@@ -482,7 +529,7 @@ with tab1:
         key='dl_csv_t1'
     )
 
-with tab2:
+elif nav_choice == 'Custom Simulator':
     st.markdown('Custom Simulator: Fetch any co-crystal structure from RCSB PDB or upload your own docked protein-ligand .pdb complex to compute a complete L &times; 19 virtual DMS resistance landscape with 900 DPI publication figures and exact-pose 900 DPI 3D structural exports.', unsafe_allow_html=True)
     src_mode = st.radio('Select Structure Input Method:', ['Fetch Directly by RCSB PDB ID', 'Upload Custom Protein-Ligand (.pdb)'], horizontal=True)
     custom_pdb_text = None
@@ -651,7 +698,7 @@ with tab2:
             key='dl_csv_t2'
         )
 
-with tab3:
+elif nav_choice == 'Adaptive Learning':
     st.markdown('Adaptive Learning: Contribute experimentally confirmed resistance or sensitivity variants to progressively calibrate DrugEscapeDMS. Every submission is screened by an automated 4-Stage Biophysical Quality Gate and a 99% LOPO Cross-Validation Regression Guard.', unsafe_allow_html=True)
     g1, g2, g3, g4 = st.columns(4)
     g1.metric('Stage 1 Gate', 'Schema & NaN Filter', 'Completeness Check')
@@ -697,7 +744,7 @@ with tab3:
                 st.error(f"Update Blocked by Regression Guard: {res.get('status')}")
                 st.json(res)
 
-with tab4:
+elif nav_choice == 'Multi-Drug Comparison':
     st.markdown('Multi-Drug Comparison: Compare escape vulnerability indices, viable 1-nt escape burdens, and predicted high-alert mutation overlaps across targeted oncology inhibitors to guide therapy selection and next-generation drug design.', unsafe_allow_html=True)
     comp_rows = []
     for tid, grp in bench_df.groupby('target_id', sort=False):
@@ -771,7 +818,7 @@ with tab4:
             mime='text/csv'
         )
 
-with tab5:
+elif nav_choice == 'Methodology':
     st.markdown('Methodology & Validation Architecture: Complete mathematical formulation, Dual-Constraint biophysical & evolutionary coupling, machine-learning ensemble specifications, and strict 4-Fold Leave-One-Protein-Out (LOPO) cross-validation benchmarks.', unsafe_allow_html=True)
     m_left, m_right = st.columns([1.15, 1.0])
     with m_left:
