@@ -2,25 +2,30 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 SCIENTIFIC_ANIM_HTML = """<!DOCTYPE html>
-<html><head><meta charset="utf-8"><style>
-* { box-sizing: border-box; }
-body { margin:0; padding:0; background:#ffffff; overflow:hidden; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
-.viz-box { position:relative; width:100%; height:315px; background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; }
-canvas { display:block; width:100%; height:278px; }
-.viz-footer { display:flex; justify-content:space-between; align-items:center; padding:6px 14px; border-top:1px solid #f1f5f9; background:#fafafa; border-radius:0 0 10px 10px; font-size:11px; color:#334155; font-weight:500; }
-.leg { display:flex; gap:14px; align-items:center; }
-.sw { display:inline-block; width:10px; height:3px; border-radius:2px; margin-right:5px; vertical-align:middle; }
-.sw-dot { display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; vertical-align:middle; }
-</style></head><body>
-<div class="viz-box">
-  <canvas id="sciCanvas"></canvas>
-  <div class="viz-footer">
-    <div class="leg">
-      <span><span class="sw" style="background:#1e3a5f;"></span>Kinase Cleft Ribbon</span>
-      <span><span class="sw-dot" style="background:#0f766e;"></span>Inhibitor</span>
-      <span><span class="sw-dot" style="background:#be123c;"></span>Gatekeeper Steric Escape</span>
+<html>
+<head>
+<meta charset='utf-8'>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0; background: #ffffff; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  .viz-box { position: relative; width: 100%; height: 315px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; }
+  canvas { display: block; width: 100%; height: 278px; }
+  .viz-footer { display: flex; justify-content: space-between; align-items: center; padding: 6px 14px; border-top: 1px solid #f1f5f9; background: #fafafa; border-radius: 0 0 10px 10px; font-size: 11px; color: #334155; font-weight: 500; }
+  .leg { display: flex; gap: 14px; align-items: center; }
+  .sw { display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+  .sw-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div class='viz-box'>
+  <canvas id='sciCanvas'></canvas>
+  <div class='viz-footer'>
+    <div class='leg'>
+      <span><span class='sw' style='background:#1e3a5f;'></span>Kinase Cleft Ribbon</span>
+      <span><span class='sw-dot' style='background:#0f766e;'></span>Inhibitor</span>
+      <span><span class='sw-dot' style='background:#be123c;'></span>Gatekeeper Steric Escape</span>
     </div>
-    <span style="color:#64748b; font-size:10.5px;">Dual-Constraint Mechanism</span>
+    <span style='color:#64748b; font-size:10.5px;'>Dual-Constraint Mechanism</span>
   </div>
 </div>
 <script>
@@ -169,15 +174,17 @@ function draw() {
   requestAnimationFrame(draw);
 }
 draw();
-</script></body></html>"""
+</script>
+</body>
+</html>"""
 
 def render_home_tab(bench_df):
     hero_left, hero_right = st.columns([1.22, 1.0], gap='large')
     with hero_left:
-        st.markdown("""<div style="padding-top:0.65rem;">
-          <div class="editorial-kicker">Computational Oncology &amp; Structural Bioinformatics</div>
-          <h1 class="editorial-h1">DrugEscapeDMS:<br>Virtual Drug Resistance Deep Mutational Scanning</h1>
-          <p class="editorial-lead">A physics-informed, evolutionary, and adaptive machine-learning platform for decoding complete <i>L &times; 19</i> single-amino-acid drug-escape landscapes, 3D structural resistance hotspots, and multi-inhibitor vulnerability profiles across targeted cancer therapies.</p>
+        st.markdown("""<div style='padding-top:0.65rem;'>
+          <div class='editorial-kicker'>Computational Oncology &amp; Structural Bioinformatics</div>
+          <h1 class='editorial-h1'>DrugEscapeDMS:<br>Virtual Drug Resistance Deep Mutational Scanning</h1>
+          <p class='editorial-lead'>A physics-informed, evolutionary, and adaptive machine-learning platform for decoding complete <i>L &times; 19</i> single-amino-acid drug-escape landscapes, 3D structural resistance hotspots, and multi-inhibitor vulnerability profiles across targeted cancer therapies.</p>
         </div>""", unsafe_allow_html=True)
     with hero_right:
         components.html(SCIENTIFIC_ANIM_HTML, height=325)
@@ -185,18 +192,18 @@ def render_home_tab(bench_df):
     st.markdown('<div class="editorial-sec-title">Core Analytical Modules</div>', unsafe_allow_html=True)
     m1, m2, m3 = st.columns(3, gap='large')
     with m1:
-        st.markdown("""<div class="mod-item"><div class="mod-title">Oncology Benchmark Landscapes</div><p class="mod-desc">Inspect validated kinase-inhibitor systems with biochemically grouped mutational heatmaps, interactive 3D binding-pocket pose capture (900 DPI PNG), and single-variant mechanistic diagnostics.</p></div>""", unsafe_allow_html=True)
+        st.markdown("""<div class='mod-item'><div class='mod-title'>Oncology Benchmark Landscapes</div><p class='mod-desc'>Inspect validated kinase-inhibitor systems with biochemically grouped mutational heatmaps, interactive 3D binding-pocket pose capture (900 DPI PNG), and single-variant mechanistic diagnostics.</p></div>""", unsafe_allow_html=True)
     with m2:
-        st.markdown("""<div class="mod-item"><div class="mod-title">Live Target-Drug Virtual DMS</div><p class="mod-desc">Retrieve any RCSB PDB co-crystal structure or upload a custom docked .pdb complex to compute complete L &times; 19 resistance landscapes, residue vulnerability profiles, and downloadable CSV matrices.</p></div>""", unsafe_allow_html=True)
+        st.markdown("""<div class='mod-item'><div class='mod-title'>Live Target-Drug Virtual DMS</div><p class='mod-desc'>Retrieve any RCSB PDB co-crystal structure or upload a custom docked .pdb complex to compute complete L &times; 19 resistance landscapes, residue vulnerability profiles, and downloadable CSV matrices.</p></div>""", unsafe_allow_html=True)
     with m3:
-        st.markdown("""<div class="mod-item"><div class="mod-title">Continual Calibration &amp; Realignment</div><p class="mod-desc">Submit experimentally confirmed variants through a 4-stage biophysical quality gate and 99% LOPO regression guard, and compare escape vulnerability across clinical inhibitors side-by-side.</p></div>""", unsafe_allow_html=True)
+        st.markdown("""<div class='mod-item'><div class='mod-title'>Continual Calibration &amp; Realignment</div><p class='mod-desc'>Submit experimentally confirmed variants through a 4-stage biophysical quality gate and 99% LOPO regression guard, and compare escape vulnerability across clinical inhibitors side-by-side.</p></div>""", unsafe_allow_html=True)
 
     st.markdown('<div class="editorial-sec-title">Platform Summary &amp; Validated Benchmark Performance</div>', unsafe_allow_html=True)
-    st.markdown(f"""<div class="stat-strip">
-      <div class="stat-cell"><div class="stat-label">Platform release</div><div class="stat-val">v2.3.0</div><div class="stat-note">Open-access production server</div></div>
-      <div class="stat-cell"><div class="stat-label">LOPO cross-validation AUC</div><div class="stat-val">0.9375</div><div class="stat-note">+9.1% vs. 3D proximity baseline</div></div>
-      <div class="stat-cell"><div class="stat-label">Top-1% escape enrichment</div><div class="stat-val">31.83&times;</div><div class="stat-note">Over random mutational screening</div></div>
-      <div class="stat-cell"><div class="stat-label">Benchmark variants evaluated</div><div class="stat-val">{len(bench_df):,}</div><div class="stat-note">4 validated oncology complexes</div></div>
+    st.markdown(f"""<div class='stat-strip'>
+      <div class='stat-cell'><div class='stat-label'>Platform release</div><div class='stat-val'>v2.3.0</div><div class='stat-note'>Open-access production server</div></div>
+      <div class='stat-cell'><div class='stat-label'>LOPO cross-validation AUC</div><div class='stat-val'>0.9375</div><div class='stat-note'>+9.1% vs. 3D proximity baseline</div></div>
+      <div class='stat-cell'><div class='stat-label'>Top-1% escape enrichment</div><div class='stat-val'>31.83&times;</div><div class='stat-note'>Over random mutational screening</div></div>
+      <div class='stat-cell'><div class='stat-label'>Benchmark variants evaluated</div><div class='stat-val'>{len(bench_df):,}</div><div class='stat-note'>4 validated oncology complexes</div></div>
     </div>""", unsafe_allow_html=True)
 
     st.markdown('<div class="principle-block">Dual-Constraint Scientific Principle: True clinical drug resistance requires simultaneously disrupting small-molecule binding (via direct steric occlusion, electrostatic shift, or Gaussian Elastic Network allosteric coupling) while preserving native protein fold viability (FreeSASA burial and ESM-2 evolutionary constraints) and single-nucleotide genetic accessibility.</div>', unsafe_allow_html=True)
