@@ -182,55 +182,56 @@ st.markdown("""
     .stat-label { font-size: 0.88rem !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; color: #0f172a !important; margin-bottom: 0.35rem !important; }
 
     
+    
     div[data-testid="stTabs"] [role="tablist"],
-    div[data-baseweb="tab-list"] {
+    div[data-testid="stTabs"] div[data-baseweb="tab-list"] {
         background-color: #000000 !important;
-        padding: 10px 14px !important;
+        padding: 10px 16px !important;
         border-radius: 10px !important;
-        gap: 10px !important;
-        border-bottom: none !important;
+        gap: 12px !important;
+        border: none !important;
         margin-bottom: 1.15rem !important;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12) !important;
     }
     div[data-testid="stTabs"] [data-baseweb="tab-highlight"],
-    div[data-testid="stTabs"] [data-baseweb="tab-border"],
-    div[data-baseweb="tab-highlight"],
-    div[data-baseweb="tab-border"] {
+    div[data-testid="stTabs"] [data-baseweb="tab-border"] {
         display: none !important;
+        height: 0 !important;
         background: transparent !important;
     }
     div[data-testid="stTabs"] button[role="tab"],
-    button[data-baseweb="tab"] {
+    div[data-testid="stTabs"] button[data-baseweb="tab"] {
         background-color: transparent !important;
         color: #ffffff !important;
         border: 1px solid transparent !important;
         border-radius: 7px !important;
         padding: 0.45rem 1.15rem !important;
-        font-weight: 700 !important;
-        font-size: 0.95rem !important;
-        letter-spacing: 0.01em !important;
-        transition: all 0.18s ease !important;
+        transition: background-color 0.18s ease !important;
     }
-    div[data-testid="stTabs"] button[role="tab"] *,
-    button[data-baseweb="tab"] * {
+    div[data-testid="stTabs"] button[role="tab"] div,
+    div[data-testid="stTabs"] button[role="tab"] p,
+    div[data-testid="stTabs"] button[role="tab"] span,
+    div[data-testid="stTabs"] button[data-baseweb="tab"] [data-testid="stMarkdownContainer"] p {
         color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
         font-weight: 700 !important;
-        font-size: 0.95rem !important;
+        font-size: 0.96rem !important;
+        letter-spacing: 0.01em !important;
     }
     div[data-testid="stTabs"] button[role="tab"]:hover,
-    button[data-baseweb="tab"]:hover {
-        background-color: rgba(255, 255, 255, 0.14) !important;
-        color: #ffffff !important;
+    div[data-testid="stTabs"] button[data-baseweb="tab"]:hover {
+        background-color: rgba(255, 255, 255, 0.16) !important;
     }
     div[data-testid="stTabs"] button[role="tab"][aria-selected="true"],
-    button[data-baseweb="tab"][aria-selected="true"] {
+    div[data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"] {
         background-color: #0f766e !important;
-        color: #ffffff !important;
         border: 1px solid #14b8a6 !important;
     }
-    div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] *,
-    button[data-baseweb="tab"][aria-selected="true"] * {
+    div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] div,
+    div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] p,
+    div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] span,
+    div[data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"] [data-testid="stMarkdownContainer"] p {
         color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
         font-weight: 700 !important;
     }
 </style>
