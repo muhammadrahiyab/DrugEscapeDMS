@@ -234,6 +234,64 @@ st.markdown("""
         -webkit-text-fill-color: #ffffff !important;
         font-weight: 700 !important;
     }
+
+    html body .stApp div[data-testid="stTabs"] [role="tablist"],
+    html body .stApp .stTabs [data-baseweb="tab-list"] {
+        background-color: #000000 !important;
+        padding: 10px 16px !important;
+        border-radius: 10px !important;
+        gap: 12px !important;
+        border: none !important;
+        margin-bottom: 1.15rem !important;
+    }
+    html body .stApp div[data-testid="stTabs"] [data-baseweb="tab-highlight"],
+    html body .stApp div[data-testid="stTabs"] [data-baseweb="tab-border"],
+    html body .stApp .stTabs [data-baseweb="tab-highlight"],
+    html body .stApp .stTabs [data-baseweb="tab-border"] {
+        display: none !important;
+        height: 0px !important;
+        background: transparent !important;
+    }
+    html body .stApp div[data-testid="stTabs"] button[role="tab"],
+    html body .stApp .stTabs button[data-baseweb="tab"] {
+        background-color: transparent !important;
+        color: #ffffff !important;
+        border: 1px solid transparent !important;
+        border-radius: 7px !important;
+        padding: 0.45rem 1.15rem !important;
+        transition: background-color 0.18s ease !important;
+    }
+    html body .stApp div[data-testid="stTabs"] button[role="tab"] p,
+    html body .stApp div[data-testid="stTabs"] button[role="tab"] span,
+    html body .stApp div[data-testid="stTabs"] button[role="tab"] div,
+    html body .stApp .stTabs button[data-baseweb="tab"] p,
+    html body .stApp .stTabs button[data-baseweb="tab"] span,
+    html body .stApp .stTabs button[data-baseweb="tab"] div {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        font-weight: 700 !important;
+        font-size: 0.96rem !important;
+        letter-spacing: 0.01em !important;
+    }
+    html body .stApp div[data-testid="stTabs"] button[role="tab"]:hover,
+    html body .stApp .stTabs button[data-baseweb="tab"]:hover {
+        background-color: rgba(255, 255, 255, 0.16) !important;
+    }
+    html body .stApp div[data-testid="stTabs"] button[role="tab"][aria-selected="true"],
+    html body .stApp .stTabs button[data-baseweb="tab"][aria-selected="true"] {
+        background-color: #0f766e !important;
+        border: 1px solid #14b8a6 !important;
+    }
+    html body .stApp div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] p,
+    html body .stApp div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] span,
+    html body .stApp div[data-testid="stTabs"] button[role="tab"][aria-selected="true"] div,
+    html body .stApp .stTabs button[data-baseweb="tab"][aria-selected="true"] p,
+    html body .stApp .stTabs button[data-baseweb="tab"][aria-selected="true"] span,
+    html body .stApp .stTabs button[data-baseweb="tab"][aria-selected="true"] div {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+        font-weight: 700 !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
